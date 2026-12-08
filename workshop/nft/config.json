@@ -1,0 +1,14 @@
+{
+  "version": "0.3.0",
+  "enabled": true,
+  "chainId": 8453,
+  "chainName": "Base",
+  "rpcUrl": "https://mainnet.base.org",
+  "explorer": "https://basescan.org",
+  "maxMetadataBytes": 60000,
+  "maxGas": 15000000,
+  "platformFeeWei": "0",
+  "confirmations": 3,
+  "terms": "You must own or have permission to tokenize this artwork and be at least 18. Minting publishes the image, metadata and wallet address on-chain. These records cannot be deleted by COLTRAN. Owning a token does not transfer copyright or grant a commercial licence. COLTRAN charges no platform mint fee; your wallet shows network fees, which may be spent even when a transaction fails. Only mint content you are authorized to publish.",
+  "mode": "creator-owned"
+}
