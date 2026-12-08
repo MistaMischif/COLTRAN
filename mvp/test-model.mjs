@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {emptyProject,validateProject,readiness,testState,contextText,builderBrief,exampleProject} from './model.mjs';
+const p=exampleProject();assert.deepEqual(validateProject(JSON.parse(JSON.stringify(p))),p);assert.equal(readiness(p).filter(c=>c.done).length,10);assert.equal(readiness(emptyProject()).filter(c=>c.done).length,0);
+const test={action:'Try',expected:'Pass',build:'prototype-01',result:'Pass',observed:'4/5 succeeded'};assert.equal(testState(test,'prototype-01'),'Pass');assert.equal(testState(test,'prototype-02'),'Stale / different build');assert.equal(testState({...test,observed:''},'prototype-01'),'Missing evidence');assert.equal(testState({...test,result:'Not run'},'prototype-01'),'Not run');
+assert.throws(()=>validateProject({...p,schema:'other'}));assert.throws(()=>validateProject({...p,tasks:[{title:'a',owner:'b',output:'c',status:'Invented'}]}));assert.throws(()=>validateProject({...p,tests:new Array(101).fill(test)}));
+p.sections.context.name='<script>alert(1)</script>';assert.equal(validateProject(p).sections.context.name,p.sections.context.name);assert.ok(contextText(p).includes('[Not specified]'));assert.ok(builderBrief(p).includes('Do not invent missing decisions'));assert.ok(contextText(p).includes('Not run'));
+console.log('Passed 12 model checks: round trip, completeness, stale builds, evidence, invalid imports, limits and handoff content.');
