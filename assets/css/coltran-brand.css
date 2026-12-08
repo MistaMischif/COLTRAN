@@ -16,3 +16,6 @@ body .button:hover,body .button.light:hover,body.studio-inner .button:hover,body
 body .ticker{background:var(--coltran-red);color:var(--coltran-gold)}
 body .project-tabs button[aria-selected=true],body .text-link{border-color:var(--coltran-gold)}
 @media(max-width:600px){body>nav.coltran-site-nav .coltran-site-nav__inner{flex-wrap:wrap;justify-content:center;padding:10px 16px;gap:4px}body>nav.coltran-site-nav .coltran-site-nav__brand img{width:190px;max-height:65px}.coltran-site-nav__links{justify-content:center;width:100%}}
+
+/* Preserve the founder’s exact basshedz casing in headings and calls to action. */
+body .basshedz-story h1,body a[href*="playground.google/g/hH2s6J"]{text-transform:none!important}
