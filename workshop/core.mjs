@@ -1,0 +1,20 @@
+export function crc32(a){let c=0xffffffff;for(const v of a){c^=v;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;}
+const enc=new TextEncoder();
+function join(...a){const r=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){r.set(x,p);p+=x.length;}return r;}
+function be(n){return new Uint8Array([n>>>24,n>>>16,n>>>8,n]);}
+function chunk(t,d){const b=join(enc.encode(t),d);return join(be(d.length),b,be(crc32(b)));}
+export function png8(w,h,rgba){
+ if(w*h>4000000||rgba.length!==w*h*4)throw Error('Maximum image size: 4 million pixels.');
+ const groups=new Map();for(let i=0;i<rgba.length;i+=4){const a=rgba[i+3],k=(rgba[i]<<16)|(rgba[i+1]<<8)|rgba[i+2];if(!groups.has(a))groups.set(a,new Map());const g=groups.get(a);g.set(k,(g.get(k)||0)+1);}
+ const allocations=new Map([...groups].map(([a])=>[a,1]));let slots=groups.size;
+ while(slots<256){let best=null,score=-1;for(const [a,g] of groups){const n=allocations.get(a);if(n>=g.size)continue;const s=Math.sqrt([...g.values()].reduce((x,y)=>x+y,0)*(a+1))/n;if(s>score){score=s;best=a;}}if(best===null)break;allocations.set(best,allocations.get(best)+1);slots++;}
+ const palette=[],lookup=new Map();let lossy=false;
+ for(const [a,g] of groups){let boxes=[[...g].map(([k,n])=>({k,n,r:k>>>16,g:(k>>>8)&255,b:k&255}))];const target=allocations.get(a);
+ while(boxes.length<target){let ix=-1,range=-1,axis='r';boxes.forEach((box,i)=>{if(box.length<2)return;for(const c of ['r','g','b']){let lo=255,hi=0;for(const p of box){lo=Math.min(lo,p[c]);hi=Math.max(hi,p[c]);}if(hi-lo>range){range=hi-lo;ix=i;axis=c;}}});if(ix<0)break;const box=boxes.splice(ix,1)[0].sort((x,y)=>x[axis]-y[axis]);const total=box.reduce((n,p)=>n+p.n,0);let acc=0,cut=1;for(let i=0;i<box.length-1;i++){acc+=box[i].n;cut=i+1;if(acc>=total/2)break;}boxes.push(box.slice(0,cut),box.slice(cut));}
+ for(const box of boxes){const total=box.reduce((n,p)=>n+p.n,0);const rgb=['r','g','b'].map(c=>Math.round(box.reduce((n,p)=>n+p[c]*p.n,0)/total));const idx=palette.length;palette.push([...rgb,a]);if(box.length>1)lossy=true;for(const p of box)lookup.set(`${a}:${p.k}`,idx);}}
+ const raw=new Uint8Array((w+1)*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;raw[y*(w+1)+x+1]=lookup.get(`${rgba[i+3]}:${(rgba[i]<<16)|(rgba[i+1]<<8)|rgba[i+2]}`);}
+ const blocks=[];for(let p=0;p<raw.length;p+=65535){const b=raw.slice(p,p+65535),n=b.length;blocks.push(new Uint8Array([p+n===raw.length?1:0,n&255,n>>>8,(~n)&255,((~n)>>>8)&255]),b);}let s1=1,s2=0;for(const v of raw){s1=(s1+v)%65521;s2=(s2+s1)%65521;}
+ const data=join(new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',join(be(w),be(h),new Uint8Array([8,3,0,0,0]))),chunk('PLTE',new Uint8Array(palette.flatMap(p=>p.slice(0,3)))),chunk('tRNS',new Uint8Array(palette.map(p=>p[3]))),chunk('IDAT',join(new Uint8Array([0x78,1]),...blocks,be((s2<<16)|s1))),chunk('IEND',new Uint8Array()));
+ return {data,lossy};
+}
+export function zip(files){const parts=[],central=[];let offset=0;function head(n){return new DataView(new ArrayBuffer(n));}for(const [name,data] of files){const path=enc.encode(name),crc=crc32(data),h=head(30);h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,path.length,true);parts.push(new Uint8Array(h.buffer),path,data);const c=head(46);c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,path.length,true);c.setUint32(42,offset,true);central.push(new Uint8Array(c.buffer),path);offset+=30+path.length+data.length;}const cd=join(...central),end=head(22);end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cd.length,true);end.setUint32(16,offset,true);return join(...parts,cd,new Uint8Array(end.buffer));}
