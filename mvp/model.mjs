@@ -1,4 +1,4 @@
-export const VERSION='1.0.0';
+export const VERSION='1.0.1';
 export const sections=[
  {id:'context',title:'1. Review the playable',intro:'Start with the game as it exists today. Pick the decision your next playable needs to settle.',fields:[['name','Project name'],['owner','Build owner'],['build','Current build / revision'],['audience','Audience and access needs'],['platform','Platform, engine and input'],['milestone','Next milestone and date'],['outcome','What must this playable prove?'],['evidence','Current evidence and references'],['constraints','Constraints, permissions and approved tools']]},
  {id:'direction',title:'2. Focus the direction',intro:'Choose one player problem. Explain what the team should build, and what can wait.',fields:[['problem','Highest-priority player problem'],['experience','What should players understand, feel and do?'],['loop','Smallest complete gameplay loop'],['scope','In scope for this milestone'],['deferred','Cut or defer'],['art','Art, UI, audio and readability direction'],['spectator','Shared-screen or spectator needs, if relevant'],['ai','AI policy: allowed tools, restrictions or no-AI']]},

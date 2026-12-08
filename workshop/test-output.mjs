@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {writeOutputs} from './output.mjs';
+const assets=[{name:'Original Star.PNG',output:new Uint8Array([1,2,3])},{name:'icon.png',output:new Uint8Array([4,5])}];
+const files=new Map([['Original Star.PNG',new Uint8Array([9])]]);let writes=0,aborted=false;
+const dir={async getFileHandle(name,opts){if(!files.has(name)&&!opts?.create)throw new DOMException('missing','NotFoundError');return {async createWritable(){let bytes;return {async write(data){writes++;bytes=data;},async close(){files.set(name,bytes);},async abort(){aborted=true;}};}};}};
+assert.equal((await writeOutputs(dir,assets,()=>false)).cancelled,true);assert.equal(writes,0);assert.deepEqual([...files.get('Original Star.PNG')],[9]);
+assert.deepEqual((await writeOutputs(dir,assets,n=>{assert.deepEqual(n,['Original Star.PNG']);return true;})).written,assets.map(a=>a.name));assert.deepEqual([...files.keys()],['Original Star.PNG','icon.png']);assert.deepEqual(files.get('icon.png'),assets[1].output);
+const failing={async getFileHandle(n,o){if(!o)throw new DOMException('missing','NotFoundError');return {async createWritable(){return {async write(){throw Error('disk full');},async abort(){aborted=true;}};}};}};
+await assert.rejects(writeOutputs(failing,assets,()=>true),/0 of 2 files saved. disk full/);assert.equal(aborted,true);
+console.log('Passed unchanged filenames, overwrite refusal/approval, exact bytes and write-failure abort. Filesystem API adapter test, not native picker proof.');

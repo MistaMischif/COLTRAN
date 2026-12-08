@@ -3,3 +3,7 @@ header{display:flex;justify-content:space-between;padding:24px;gap:20px}a{color:
 .studio-logo{width:180px;height:auto;display:block}header{align-items:center}.cw-page{background:#080808;color:#faf7ef}.cw-product{background:#181818;border-color:#555}
 
 .ready-download{background:#217a42;color:#fff;border:2px solid #55c67d;font-weight:700;margin-top:10px}.ready-download:hover{background:#195e33}.ready-download:active{background:#124b27}
+
+.batch-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #555;padding-top:20px}.batch-controls p{flex-basis:100%;margin:0}.asset label{padding:8px 0}.asset input[type=checkbox],.batch-controls input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#f4dfaa}body>nav.coltran-site-nav{position:sticky;top:0}
+
+input,textarea,select,button,a{scroll-margin-top:140px}
