@@ -32,3 +32,13 @@ body>header:before,body.studio-inner .studio-masthead:before{display:none!import
 }
 .hero[data-slide="co-dev"] h1{font-size:clamp(2.2rem,5vw,5rem)}
 @media(max-width:700px){.hero[data-slide="co-dev"] h1{font-size:clamp(2.1rem,8vw,3.4rem)}}
+
+/* BassHedz cassette: show the complete cover rather than cropping it. */
+.hero[data-slide="basshedz"] .hero-art{inset:3% 10% auto auto;width:auto;height:94%;max-width:39%;object-position:center;mask-image:none;-webkit-mask-image:none;opacity:1}
+.hero[data-slide="basshedz"] .hero-shade{background:none}
+@media(max-width:900px){
+ .hero[data-slide="basshedz"]{display:grid;grid-template-areas:"copy" "art" "controls";height:auto;max-height:none;min-height:0}
+ .hero[data-slide="basshedz"] .hero-copy{grid-area:copy;padding-bottom:18px}
+ .hero[data-slide="basshedz"] .hero-art{grid-area:art;position:static;justify-self:center;width:auto;height:auto;max-width:calc(100% - 48px);max-height:340px}
+ .hero[data-slide="basshedz"] .hero-controls{grid-area:controls;position:static;margin:16px 24px}
+}
