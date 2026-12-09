@@ -10,3 +10,6 @@
 
 /* Enlarged Eurostile product typography */
 .cw-converter-button,.cw-product-label{font-family:Eurostile,'Eurostile Extended','Microgramma','Arial Narrow',sans-serif;font-size:28px;font-weight:700;line-height:1.15;min-height:68px;white-space:normal;text-align:center;text-transform:uppercase}.cw-compact{flex-wrap:wrap}@media(max-width:600px){.cw-converter-button,.cw-product-label{font-size:28px;overflow-wrap:anywhere;min-height:76px}}
+
+/* Recessed 2px lettering bevel */
+.cw-converter-button,.cw-product-label{text-shadow:0 2px 0 rgba(255,248,220,.85),0 -1px 1px rgba(55,31,8,.8);color:#30200e!important}
