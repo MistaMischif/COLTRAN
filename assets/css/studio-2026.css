@@ -14,10 +14,21 @@ body>header:before,body.studio-inner .studio-masthead:before{display:none!import
 .hero h1{font-size:clamp(2.7rem,5.2vw,5.4rem);margin-bottom:20px}
 .hero-description{font-size:17px;line-height:1.45;margin-bottom:20px}
 .hero-controls{bottom:20px}
-.hero[data-slide="3"] .hero-art{height:auto;width:var(--hero-height,496px);top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(-90deg);-webkit-mask-image:linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent)}
 @media(max-width:700px){.hero{height:auto;min-height:509px;max-height:none}.hero-copy{padding:30px 24px 125px}.hero h1{font-size:clamp(2.3rem,8vw,3.4rem);margin-bottom:16px}.hero-description{font-size:16px}.hero-controls{bottom:16px}}
 
-.hero[data-slide="1"] .hero-art,.hero[data-slide="2"] .hero-art{left:auto;right:0;transform:none}
-.hero[data-slide="1"] .hero-shade,.hero[data-slide="2"] .hero-shade{background:linear-gradient(90deg,#000 0%,#000b 32%,transparent 62%,#0002 88%,#000 100%)}
+.hero[data-slide="c2g"] .hero-art,.hero[data-slide="basshedz"] .hero-art{left:auto;right:0;transform:none}
+.hero[data-slide="c2g"] .hero-shade,.hero[data-slide="basshedz"] .hero-shade{background:linear-gradient(90deg,#000 0%,#000b 32%,transparent 62%,#0002 88%,#000 100%)}
 .hero-art-caption{position:absolute;right:24px;bottom:24px;color:#f4dfaa;font:12px Eurostile,sans-serif;letter-spacing:.06em}
-@media(max-width:700px){.hero[data-slide="1"] .hero-art,.hero[data-slide="2"] .hero-art{right:-70px;opacity:.65}.hero-art-caption{bottom:5px;right:24px;font-size:10px}}
+@media(max-width:700px){.hero[data-slide="c2g"] .hero-art,.hero[data-slide="basshedz"] .hero-art{right:-70px;opacity:.65}.hero-art-caption{bottom:5px;right:24px;font-size:10px}}
+
+/* Highlight-specific artwork; do not couple presentation to slide order. */
+.hero[data-slide="co-dev"] .hero-art,.hero[data-slide="fml"] .hero-art{left:auto;right:4%;transform:none;object-position:right center;mask-image:none}
+.hero[data-slide="co-dev"] .hero-shade,.hero[data-slide="fml"] .hero-shade{background:linear-gradient(90deg,#000 0%,#000e 27%,#0008 55%,#0001 100%)}
+.hero[data-slide="fml"] .hero-art{right:12%;height:94%;top:3%;border-radius:8px}
+@media(max-width:700px){
+  .hero[data-slide="co-dev"] .hero-art,.hero[data-slide="basshedz"] .hero-art{right:-100px;opacity:.52}
+  .hero[data-slide="fml"] .hero-art{right:0;opacity:.52}
+  .hero[data-slide] .hero-shade{background:linear-gradient(90deg,#000f,#0007),linear-gradient(0deg,#000,transparent 30%)}
+}
+.hero[data-slide="co-dev"] h1{font-size:clamp(2.2rem,5vw,5rem)}
+@media(max-width:700px){.hero[data-slide="co-dev"] h1{font-size:clamp(2.1rem,8vw,3.4rem)}}

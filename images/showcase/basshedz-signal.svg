@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560">
+ <defs><radialGradient id="heat" cx=".66" cy=".55" r=".64"><stop stop-color="#42140e"/><stop offset="1" stop-color="#000"/></radialGradient><pattern id="scan" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#ebad6a" stroke-opacity=".15"/></pattern></defs>
+ <path d="M0 0h820v560H0z" fill="url(#heat)"/>
+ <g shape-rendering="crispEdges" transform="translate(218 55)">
+ <path d="M76 0h368v32h33v368h-33v32H76v-32H43V32h33z" fill="#191212" stroke="#ac6038" stroke-width="5"/>
+ <path d="M76 32h368v368H76z" fill="url(#scan)" stroke="#5e3328" stroke-width="2"/>
+ <circle cx="260" cy="215" r="150" fill="#080708" stroke="#d88e51" stroke-width="8"/>
+ <circle cx="260" cy="215" r="124" fill="#171112" stroke="#704a38" stroke-width="4"/>
+ <circle cx="260" cy="215" r="97" fill="#25191d" stroke="#9e6650" stroke-width="3"/>
+ <circle cx="260" cy="215" r="34" fill="#090809" stroke="#dfac6b" stroke-width="4"/>
+ <path d="M15 224h56v-15h54v28h57v-45h38v-48h31v149h23v-78h26v-27h29v47h49v-17h90v-13h48" fill="none" stroke="#e5f849" stroke-width="6"/>
+ <path d="M81 48h34m292 0h29M81 383h34m292 0h29" stroke="#edaa68" stroke-width="5"/>
+ </g>
+ </svg>
