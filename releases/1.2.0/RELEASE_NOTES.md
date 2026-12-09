@@ -1,1 +1,0 @@
-COLTRAN Asset Workshop 1.2.0 — December 8, 2026. Selected batch downloads, folder destination support, unchanged PNG names, confirmation before replacement, consistent studio navigation. Normal browser downloads provide a PNG-only ZIP for multiple assets.

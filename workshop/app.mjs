@@ -1,6 +1,5 @@
 import {writeOutputs} from './output.mjs?v=1.2.0';
 import {zip,png8} from './core.mjs?v=1.2.0';
-import {packageFiles} from './package.mjs?v=1.2.0';
 const $=id=>document.getElementById(id),enc=new TextEncoder();let assets=[],tested=null,urls=[],directory=null,saving=false;
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 function download(data,name,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
@@ -21,7 +20,6 @@ $('save').onclick=()=>download(JSON.stringify(state(),null,2),'coltran-workshop-
 $('restore').onchange=async()=>{try{const f=$('restore').files[0];if(!f)return;if(f.size>1000000)throw Error('Notes file too large.');const s=JSON.parse(await f.text());if(s.schema!==1||s.recipe!=='browser-png8-1'||typeof s.brief!=='string'||typeof s.handoff!=='string')throw Error('Not a supported workshop notes file.');$('brief').value=s.brief.slice(0,20000);$('handoff').value=s.handoff.slice(0,20000);tested=s.tested&&Array.isArray(s.tested.assets)?s.tested:null;verification();$('status').textContent='Notes restored. Reselect your originals to check their revisions.';}catch(e){$('status').textContent=e.message;}};
 $('verify').onclick=()=>{if(!$('handoff').value.trim()){$('status').textContent='Enter asset IDs, versions and actual test results first.';return;}tested={at:new Date().toISOString(),assets:revision(),notes:$('handoff').value};verification();$('status').textContent='Your test record is saved in this session. Save workshop notes to keep it.';};
 
-$('kit').onclick=()=>download(zip(packageFiles()),'COLTRAN-Labs-Context-Pack-1.0.zip','application/zip');
 
 function selectionState(){const count=assets.filter(a=>a.selected).length;$('bulk').disabled=saving||!count;$('select-all').disabled=saving||!assets.length;$('select-all').checked=!!assets.length&&count===assets.length;$('select-all').indeterminate=count>0&&count<assets.length;$('selection-count').textContent=`${count} of ${assets.length} selected`;}
 function setSaving(value){saving=value;for(const id of ['files','sample','save-to','reset-folder'])$(id).disabled=value;$('clear').disabled=value||!assets.length;document.querySelectorAll('.asset input,.ready-download').forEach(el=>el.disabled=value);selectionState();}
