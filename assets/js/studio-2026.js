@@ -1,14 +1,47 @@
 const projects={living:['images/living-table/home.png','Living Table mixed-reality chess interface','Flagship / Quest 3 alpha','BRING YOUR BORED GAMES TO LIFE.','Bring your bored games to life. A hands-first chess experience connecting a real board with virtual play.','living-table.html','Explore Living Table'],c2g:['images/pic01.jpg','Cradle to the Grave original artwork','Mobile 2D / In development','CRAFT. COMMAND. SURVIVE.','The zombies are back. Craft your loadout, command your squad and help test our mobile/browser and Quest previews. Private playtesters wanted, ages 13+.','cradle-to-the-grave.html','Explore Cradle to the Grave'],cinder:['images/king-of-the-cinder/canyon-development.png','King of the Cinder canyon course','Fortnite / Playable project','RACE THE CANYON. CLAIM THE TOWER.','Race the canyon. Survive the Killing Fields. Claim the tower. Vehicle combat with a destination worth fighting for.','king-of-the-cinder.html','Explore King of the Cinder'],fml:['images/fml/classic-journey.png','FML Classic Journey cassette player','Android / Private testing','YOUR COLLECTION. YOUR SOUND.','Your collection, your sound. Local music listening, nostalgic player skins and extended DJ transitions.','fml.html','Meet FML']};const tabs=[...document.querySelectorAll('[role=tab]')];function choose(tab){document.querySelector("#epic-notice").hidden=tab.dataset.project!=="cinder";const p=projects[tab.dataset.project];tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});document.querySelector('#project-panel').setAttribute('aria-labelledby',tab.id);const img=document.querySelector('#project-image');img.src=p[0];img.alt=p[1];document.querySelector('#project-status').textContent=p[2];document.querySelector('#project-title').textContent=p[3];document.querySelector('#project-description').textContent=p[4];const link=document.querySelector('#project-link');link.href=p[5];link.textContent=p[6]}
- tabs.forEach((tab,i)=>{tab.onclick=()=>choose(tab);tab.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(i+1)%4;if(e.key==='ArrowLeft')next=(i+3)%4;if(e.key==='Home')next=0;if(e.key==='End')next=3;if(next!==undefined){e.preventDefault();tabs[next].focus();choose(tabs[next])}}});document.querySelector('#contact-form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.currentTarget);const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\n\n${d.get('message')}`;location.href=`mailto:jz.the.artist@gmail.com?subject=${encodeURIComponent(d.get('interest'))}&body=${encodeURIComponent(body)}`;document.querySelector('#contact-status').textContent='Email draft requested. If your email app did not open, contact jz.the.artist@gmail.com directly.'};
-// Public-facing highlights. Internal methods and contest build details stay private.
-const slides=[
- {id:'co-dev',image:'images/showcase/co-dev-signal.svg',alt:'',label:'COLTRAN Studios / Co-development',lines:['WHERE IT ALL','COMES TOGETHER.'],description:'Different platforms, agents and ideas. One way to get to a working product. We define what has to work, build and test it on real devices, then hand it off. Your team owns the creative decisions all the way through.',href:'clients.html#co-dev',cta:'Explore our Co-dev process'},
- {id:'c2g',image:'images/pic01.jpg',alt:'Original Cradle to the Grave title artwork',label:'Original games / Cradle to the Grave',lines:['THE DEAD','DON’T WAIT.'],description:'One game across mobile, browser and Quest previews. The controls can change with the device; the promise stays the same: craft your loadout, command your squad and survive.',href:'c2g/#playtest',cta:'Become a tester'},
- {id:'fml',image:'images/fml/classic-journey-beta.webp',alt:'FML Classic Journey cassette player',label:'Music / FML Android closed beta',lines:['YOUR COLLECTION.','YOUR SOUND.'],description:'A cassette-inspired player for the music you already own. Android playtests put the everyday details to work: start a track, go Home, come back, and stop when you mean to.',href:'fml.html',cta:'Join the FML test'},
- {id:'basshedz',image:'images/showcase/basshedz-cassette.webp',alt:'BassHedz artwork in a clear cassette case',label:'Original IP since 1992 / BassHedz',lines:['FIGHT BACK','WITH BASS.'],description:'An idea from 1992 became a playable prototype through text-led, agent-assisted development. See how rhythm became part of combat for three musical misfits taking on a corporate machine.',href:'basshedz.html',cta:'Explore BassHedz'}
+ tabs.forEach((tab,i)=>{tab.onclick=()=>choose(tab);tab.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();tabs[next].focus();choose(tabs[next])}}});document.querySelector('#contact-form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.currentTarget);const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\n\n${d.get('message')}`;location.href=`mailto:jz.the.artist@gmail.com?subject=${encodeURIComponent(d.get('interest'))}&body=${encodeURIComponent(body)}`;document.querySelector('#contact-status').textContent='Email draft requested. If your email app did not open, contact jz.the.artist@gmail.com directly.'};
+
+// User-selected showcase; navigation, studio copy and primary links stay stable.
+const highlights = [
+  {key:'c2g', art:'images/showcase/cradle-to-the-grave.webp', title:'Cradle to the Grave', summary:'Our original Windows Phone game returns. Craft your loadout, command your squad, and survive.', meta:'Original IP / Standalone pre-alpha', path:'c2g/#playtest', action:'Join the playtest interest list'},
+  {key:'fml', art:'images/fml/classic-journey-beta.webp', title:'FML', summary:'A cassette-inspired player for the music you already own. Take the Android closed beta for a spin.', meta:'Music player / Android closed beta', path:'fml.html', action:'Explore FML'},
+  {key:'basshedz', art:'images/showcase/basshedz-cassette.webp', title:'BassHedz', summary:'Three musical misfits fight back with bass in a pixel-art RPG that puts rhythm into combat.', meta:'Original IP / Playable prototype', path:'basshedz.html', action:'Explore BassHedz'},
+  {key:'co-dev', art:'images/showcase/co-dev-signal.svg', title:'Co-development', summary:'Set the creative direction, make the riskiest interaction work first, and hand over a tested build.', meta:'Studio services / Creative production', path:'clients.html#co-dev', action:'See the co-dev process'},
 ];
-const hero=document.querySelector('.hero'),dots=[...document.querySelectorAll('.hero-dots [data-slide]')],pause=document.querySelector('#hero-pause');let slideIndex=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-function showSlide(index){slideIndex=(index+slides.length)%slides.length;const s=slides[slideIndex],img=hero.querySelector('.hero-art'),title=hero.querySelector('h1');img.src=s.image;img.alt=s.alt;hero.dataset.slide=s.id;hero.querySelector('.eyebrow').textContent=s.label;title.replaceChildren(document.createTextNode(s.lines[0]),document.createElement('br'));const em=document.createElement('em');em.textContent=s.lines[1];title.append(em);hero.querySelector('.hero-description').textContent=s.description;const link=hero.querySelector('.hero-copy .button');link.href=s.href;link.textContent=s.cta;dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===slideIndex)));hero.querySelector('.hero-counter').textContent=`${slideIndex+1} / ${slides.length}`;}
-function schedule(){clearInterval(timer);pause.textContent=paused?'Play':'Pause';if(!paused&&!document.hidden)timer=setInterval(()=>showSlide(slideIndex+1),8000);}
-function manual(index){paused=true;showSlide(index);schedule();}
-document.querySelector('#hero-prev').onclick=()=>manual(slideIndex-1);document.querySelector('#hero-next').onclick=()=>manual(slideIndex+1);dots.forEach((d,i)=>d.onclick=()=>manual(i));pause.onclick=()=>{paused=!paused;schedule()};hero.addEventListener('focusin',e=>{if(e.target!==pause){paused=true;schedule()}});hero.addEventListener('mouseenter',()=>clearInterval(timer));hero.addEventListener('mouseleave',schedule);document.addEventListener('visibilitychange',schedule);schedule();
+const stage = document.querySelector('.signal-hero');
+if(stage){
+  const picker = stage.querySelector('.signal-picker');
+  const buttons = [...picker.querySelectorAll('button')];
+  const art = stage.querySelector('.signal-art');
+  const link = stage.querySelector('#signal-link');
+  const show = (i) => {
+    const h = highlights[i];
+    if(!h || h.key===stage.dataset.highlight) return;
+    stage.dataset.highlight=h.key;
+    art.src=h.art;
+    stage.querySelector('#signal-index').firstChild.textContent = `${String(i+1).padStart(2,'0')} / 04 `;
+    stage.querySelector('#signal-title').textContent=h.title;
+    stage.querySelector('#signal-summary').textContent=h.summary;
+    stage.querySelector('#signal-meta').textContent=h.meta;
+    link.href=h.path;
+    link.textContent=h.action;
+    buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+    stage.querySelector('#signal-announcement').textContent = `${h.title} is now in the spotlight.`;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      art.getAnimations().forEach(a=>a.cancel());
+      art.animate([{opacity:.15,scale:'.97'},{opacity:1,scale:'1'}],{duration:360,easing:'ease-out'});
+    }
+  };
+  buttons.forEach((button,i)=>{
+    button.addEventListener('click',()=>show(i));
+    button.addEventListener('keydown',e=>{
+      let j;
+      if(e.key==='ArrowRight') j=(i+1)%buttons.length;
+      if(e.key==='ArrowLeft') j=(i+buttons.length-1)%buttons.length;
+      if(e.key==='Home') j=0;
+      if(e.key==='End') j=buttons.length-1;
+      if(j!==undefined){e.preventDefault();buttons[j].focus();show(j);}
+    });
+  });
+  picker.hidden=false;
+}
