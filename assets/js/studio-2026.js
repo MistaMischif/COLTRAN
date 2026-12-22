@@ -5,7 +5,7 @@ const projects={living:['images/living-table/home.png','Living Table mixed-reali
 const highlights = [
   {key:'c2g', art:'images/showcase/cradle-to-the-grave.webp', title:'Cradle to the Grave', summary:'Our original Windows Phone game returns. Craft your loadout, command your squad, and survive.', meta:'Original IP / Meta Horizon', path:'#c2g-launch', action:'Play or support C2G'},
   {key:'fml', art:'images/fml/classic-journey-beta.webp', title:'FML', summary:'A cassette-inspired player for the music you already own. Take the Android closed beta for a spin.', meta:'Music player / Android closed beta', path:'fml.html', action:'Explore FML'},
-  {key:'living', art:'images/showcase/living-table.webp', title:'Living Table', summary:'Play a virtual game or bring a physical board into mixed-reality chess.', meta:'Mixed reality / Quest alpha', path:'living-table.html', action:'Explore Living Table'},
+  {key:'living', art:'images/showcase/living-table-first-steps.webp', title:'Living Table', summary:'Play a virtual game or bring a physical board into mixed-reality chess.', meta:'Mixed reality / Quest alpha', path:'living-table.html', action:'Explore Living Table'},
   {key:'co-dev', art:'images/showcase/co-dev-signal.svg', title:'Co-development', summary:'Set the creative direction, make the riskiest interaction work first, and hand over a tested build.', meta:'Studio services / Creative production', path:'clients.html#co-dev', action:'See the co-dev process'},
 ];
 const stage = document.querySelector('.signal-hero');
