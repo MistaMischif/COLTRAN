@@ -4,7 +4,7 @@ body > nav.coltran-site-nav{
   position:sticky;top:0;z-index:10000;display:block;
   box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;
   color:#faf7ef;background:#111;border:0;border-bottom:1px solid #f4dfaa50;
-  font:700 1rem/1.2 system-ui,sans-serif;letter-spacing:normal;text-transform:none;
+  font:700 1rem/1.2 Eurostile,Arial,sans-serif;letter-spacing:normal;text-transform:none;
 }
 .coltran-site-nav__inner{
   display:flex;align-items:center;justify-content:space-between;gap:.75rem;
@@ -38,4 +38,4 @@ body:has(> .coltran-site-nav) #menu{top:3.5rem;height:calc(100% - 3.5rem)}
 @media(max-width:310px){body:has(> .coltran-site-nav) #menu{top:6.25rem;height:calc(100% - 6.25rem)}}
 
 /* Keep the island promotion notice readable beside each relevant CTA. */
-p.epic-promo-notice{max-width:65ch;margin:.65rem 0 .85rem;color:inherit;font:600 .95rem/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;overflow-wrap:break-word}
+p.epic-promo-notice{max-width:65ch;margin:.65rem 0 .85rem;color:inherit;font:600 .95rem/1.45 Eurostile,Arial,sans-serif;letter-spacing:normal;text-transform:none;overflow-wrap:break-word}

@@ -9,7 +9,7 @@ body>nav.coltran-site-nav .coltran-site-nav__inner{min-height:94px}
 body>nav.coltran-site-nav .coltran-site-nav__brand img{display:block;width:230px;height:auto;max-height:76px;object-fit:contain}
 body>nav.coltran-site-nav a{color:var(--coltran-gold)}
 body .eyebrow,body.studio-inner .eyebrow,body.studio-inner .kicker,body.studio-inner .status-note{color:var(--coltran-gold)!important}
-body em,body.studio-inner .show-opening em{color:var(--coltran-gold)}
+body em,body.studio-inner .show-opening em{font-family:inherit;font-style:normal;color:var(--coltran-gold)}
 .hero h1 em{color:var(--coltran-gold);-webkit-text-stroke:0}
 body .button,body .button.light,body.studio-inner .button,body.studio-inner .button.primary,body.studio-inner .btn,body.studio-inner .show-btn{background:var(--coltran-red)!important;color:var(--coltran-gold)!important;border:1px solid var(--coltran-gold)!important}
 body .button:hover,body .button.light:hover,body.studio-inner .button:hover,body.studio-inner .btn:hover{background:#650000!important}
@@ -36,3 +36,5 @@ body>nav.coltran-site-nav .coltran-site-nav__brand .coltran-site-nav__tagline{di
  body>nav.coltran-site-nav .coltran-site-nav__brand img{width:120px}
  body>nav.coltran-site-nav .coltran-site-nav__brand .coltran-site-nav__tagline{font-size:12px;max-width:130px}
 }
+
+body :is(h1,h2,h3,h4,h5,h6,.eyebrow,.tag,.kicker,.button,.btn,summary) em{font-style:normal;font-family:inherit}
