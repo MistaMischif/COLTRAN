@@ -3,6 +3,7 @@ const projects={living:['images/living-table/home.png','Living Table mixed-reali
 
 // User-selected showcase; navigation, studio copy and primary links stay stable.
 const highlights = [
+  {key:"genesis", art:"images/showcase/fml.webp", title:"Genesis", summary:"FML Android beta registration and the optional $25 new tester drawing.", meta:"COLTRAN test bed / Android closed beta", path:"genesis.html", action:"Join Genesis testing"},
   {key:'c2g', art:'images/showcase/cradle-to-the-grave.webp', title:'Cradle to the Grave', summary:'Our original Windows Phone game returns. Craft your loadout, command your squad, and survive.', meta:'Original IP / Meta Horizon', path:'#c2g-launch', action:'Play or support C2G'},
   {key:'fml', art:'images/fml/classic-journey-beta.webp', title:'FML', summary:'A cassette-inspired player for the music you already own. Take the Android closed beta for a spin.', meta:'Music player / Android closed beta', path:'fml.html', action:'Explore FML'},
   {key:'living', art:'images/showcase/living-table-first-steps.webp', title:'Living Table', summary:'Play a virtual game or bring a physical board into mixed-reality chess.', meta:'Mixed reality / Quest alpha', path:'living-table.html', action:'Explore Living Table'},
@@ -19,7 +20,7 @@ if(stage){
     if(!h || h.key===stage.dataset.highlight) return;
     stage.dataset.highlight=h.key;
     art.src=h.art;
-    stage.querySelector('#signal-index').firstChild.textContent = `${String(i+1).padStart(2,'0')} / 04 `;
+    stage.querySelector('#signal-index').firstChild.textContent = `${String(i+1).padStart(2,'0')} / ${String(highlights.length).padStart(2,'0')} `;
     stage.querySelector('#signal-title').textContent=h.title;
     stage.querySelector('#signal-summary').textContent=h.summary;
     stage.querySelector('#signal-meta').textContent=h.meta;
